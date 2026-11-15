@@ -39,6 +39,7 @@
             };
 
             cargoLock.lockFile = ./Cargo.lock;
+            buildInputs = [ pkgs.sqlite ];
             doCheck = false;
           };
           lockfileRequired = pkgs.runCommand "json-log-viewer-worker-lockfile-required" { } ''
@@ -77,6 +78,7 @@
             rustfmt
             clippy
             python3
+            sqlite
           ];
         };
       });
