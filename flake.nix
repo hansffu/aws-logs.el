@@ -10,7 +10,6 @@
       systems = [
         "aarch64-darwin"
         "aarch64-linux"
-        "x86_64-darwin"
         "x86_64-linux"
       ];
       forAllSystems = f:
@@ -51,23 +50,23 @@
         in
         {
           json-log-viewer-worker = if hasCargoLock then worker else lockfileRequired;
-          default = self.packages.${pkgs.system}.json-log-viewer-worker;
+          default = self.packages.${pkgs.stdenv.hostPlatform.system}.json-log-viewer-worker;
         });
 
       apps = forAllSystems (pkgs: {
         json-log-viewer-worker = {
           type = "app";
-          program = "${self.packages.${pkgs.system}.json-log-viewer-worker}/bin/json-log-viewer-worker";
+          program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.json-log-viewer-worker}/bin/json-log-viewer-worker";
         };
         json-log-viewer-ingest-wrapper = {
           type = "app";
-          program = "${self.packages.${pkgs.system}.json-log-viewer-worker}/bin/json-log-viewer-ingest-wrapper";
+          program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.json-log-viewer-worker}/bin/json-log-viewer-ingest-wrapper";
         };
         kube-log-supervisor = {
           type = "app";
-          program = "${self.packages.${pkgs.system}.json-log-viewer-worker}/bin/kube-log-supervisor";
+          program = "${self.packages.${pkgs.stdenv.hostPlatform.system}.json-log-viewer-worker}/bin/kube-log-supervisor";
         };
-        default = self.apps.${pkgs.system}.json-log-viewer-worker;
+        default = self.apps.${pkgs.stdenv.hostPlatform.system}.json-log-viewer-worker;
       });
 
       devShells = forAllSystems (pkgs: {
